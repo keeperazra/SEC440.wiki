@@ -1,5 +1,9 @@
 Welcome to the SEC440 wiki!
 
+This page lists global config as it is currently. For status as of a specific point in time, check each project page.
+
+* [[Project 1]]
+
 # Network Map
 ![Network Map](https://raw.githubusercontent.com/keeperazra/SEC440/master/images/Network%20Map.png)
 
