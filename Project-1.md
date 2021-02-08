@@ -10,7 +10,9 @@ My first step was to create the [network map](https://github.com/keeperazra/SEC4
 
 Doing this manually does get a bit tedious, but there isn't too much so it is manageable. Creating a tool would be helpful, but all of this is needed anyway for any device inside the network to be able to reach the internet, where the tool is located. I'll need to do some planning in the future. I may setup a system for doing this from the WAN, but my priority for now is migrating to automation.
 
-Next, installed requisite packages on web01, as well as vim. Also installed curl on xubuntu-*, since that is needed. Configured network on web01, had a hiccup because I forgot to specify the subnet prefix, but this was resolved without issue. Setup sshkeys from xubuntu-* to web01, at first for convenience, but then because I realized that I now had three-factor authentication.
+Next, installed requisite packages on web01 (httpd and google-authenticator), as well as vim. Also installed curl on xubuntu-*, since that is needed. Configured network on web01, had a hiccup because I forgot to specify the subnet prefix, but this was resolved without issue. Setup sshkeys from xubuntu-* to web01, at first for convenience, but then because I realized that I now had three-factor authentication.
+
+Setup of MFA was rather simple, run google-authenticator, and then edit /etc/pam.d/sshd and /etc/ssh/sshd_config so they know how to use it. I was considering disabling password authentication altogether (this way it would be ssh key and TOTP token only), but I decided more security factors is better.
 
 For the next project, I intend to keep a running "log" of what I'm doing to better track what I do. Creating most of this at the end means that details will become fuzzy and I may have missed several details.
 
