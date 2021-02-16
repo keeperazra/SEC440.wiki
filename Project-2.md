@@ -14,8 +14,14 @@ With the OPT network online, the next step is actually the proxy setup. I decide
 Oh, it's this again. I forgot to set the subnet prefix again. Reminder: if your packets can't go out of part of the network, but can access the internet, then check your prefix. It defaults to 8, which means that the entire private address space of 10.0.0.0 is considered on the device's LAN, which means that it doesn't send anything in that network to the gateway.
 
 # Test plan
-
-## Requirements
+* On xubuntu-wan, curl your vyos virtual IP address. This should take you to the active web server via a fully redundant link.
+    * Curl multiple times to demonstrate load balancing.
+* Bring down the active router
+* Repeat the curl test
+* Bring down the active web server
+* Repeat the curl test
+* Bring down the active proxy server
+* Repeat the curl test
 
 # Configuration
 All major config files can be viewed [here](https://github.com/keeperazra/SEC440/tree/0d515eec754c5ab09d002d341193b6d9fc476806/config), in the state that they were at the end of the setup.
