@@ -20,20 +20,20 @@ To do for later: migrate config snapshots to actual config files, will reduce th
 
 ## Test plan
 On xubuntu-wan:
-* [ ] `curl http://10.0.17.11` - vyos01 - Requirement 3.1
-* [ ] `curl http://10.0.17.51` - vyos02
-* [ ] `curl http://10.0.17.71` - Virtual address
-* [ ] `arp -a` - Requirement 1
-* [ ] `ssh alex@10.0.17.71` - Requirement 3.2
+* [x] `curl http://10.0.17.11` - vyos01 - Requirement 3.1
+* [x] `curl http://10.0.17.51` - vyos02
+* [x] `curl http://10.0.17.71` - Virtual address
+* [x] `arp -a` - Requirement 1
+* [x] `ssh alex@10.0.17.71` - Requirement 3.2
 
 On xubuntu-lan:
-* [ ] `tracepath 10.0.17.2` - Requirement 2
+* [x] `tracepath 10.0.17.2` - Requirement 2
 
 VSphere:
-* [ ] Disconnect network interfaces on active firewall
+* [x] Disconnect network interfaces on active firewall
 
 On xubuntu-lan:
-* [ ] `tracepath -m 3 champlain.edu` - Requirement 4
+* [x] `tracepath -m 3 champlain.edu` - Requirement 4
 
 ## Requirements
 1. From WAN, determine real firewall host behind virtual IP using arp.
