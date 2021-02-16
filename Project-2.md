@@ -15,6 +15,13 @@ Oh, it's this again. I forgot to set the subnet prefix again. Reminder: if your 
 
 And, I almost forgot to update the port forwarding from WAN to point to the proxy virtual IP.
 
+## Conclusion
+Netplan wasn't a problem. I've dealt with it before, and all I really need is my reference file, `netplan try`, and absolutely no second tries. The real odd problem was those CentOS7 boxes. I restarted web01 to test something, and after the restart, it kept losing the ens190 network interface. I had no idea what was going on, and the logs were not helpful either. I managed to pull up nmtui while the network was present (after another restart) and it kept after that.
+
+Using Apache2 for load balancing does seem rather more tedious than alternatives. ([See also](https://github.com/keeperazra/SEC440/blob/7a5876006b96c064975da5eb3dacf961ff647e25/ansible/ha_updater.yaml#L31-L60)). But, at the same time, it is something I was familiar with, and I didn't just want to wind up doing the same thing from the instructions video. I suspect part of that also had to do with how I configured it, but it works.
+
+Ansible was a pretty good idea, even if it did eat up some time for testing, and causing problems by directly coping all settings for vyos1 onto vyos2, but it all worked out in the end. Having the infrastructure in place will also make it easier to work with moving forward.
+
 # Test plan
 * On xubuntu-wan, curl your vyos virtual IP address. This should take you to the active web server via a fully redundant link.
     * Curl multiple times to demonstrate load balancing.
@@ -26,7 +33,7 @@ And, I almost forgot to update the port forwarding from WAN to point to the prox
 * Repeat the curl test
 
 # Configuration
-All major config files can be viewed [here](https://github.com/keeperazra/SEC440/tree/7a5876006b96c064975da5eb3dacf961ff647e25), in the state that they were at the end of the setup.
+All major config files can be viewed [here](https://github.com/keeperazra/SEC440/tree/7a5876006b96c064975da5eb3dacf961ff647e25/config), in the state that they were at the end of the setup.
 
 Created ansible playlists:
 * [ha_updater.yaml](https://github.com/keeperazra/SEC440/blob/master/ansible/ha_updater.yaml)
