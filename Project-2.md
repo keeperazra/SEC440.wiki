@@ -26,7 +26,7 @@ And, I almost forgot to update the port forwarding from WAN to point to the prox
 * Repeat the curl test
 
 # Configuration
-All major config files can be viewed [here](https://github.com/keeperazra/SEC440/tree/0d515eec754c5ab09d002d341193b6d9fc476806/config), in the state that they were at the end of the setup.
+All major config files can be viewed [here](https://github.com/keeperazra/SEC440/tree/4be7b6b39970dbd2737221c0138313bddd5a10eb/config), in the state that they were at the end of the setup.
 
 Created ansible playlists:
 * [ha_updater.yaml](https://github.com/keeperazra/SEC440/blob/master/ansible/ha_updater.yaml)
