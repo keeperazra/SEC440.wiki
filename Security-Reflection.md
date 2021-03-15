@@ -8,7 +8,7 @@ A dedicated deployer account should be created that would have lesser login requ
 Despite there being zones setup in the network, there are no actual firewalls restricting network traffic between these zones.
 
 ## Solution
-Setting up firewall rules without first having a centralized logging infrastructure is bound to result in some infuriating debugging moments. I personally would prefer to have centralized logging setup so that I can monitor the firewall drops without needing to venture into each specific firewall to see where the problem may be. However, given that this network is using only two redundant firewall devices, it shouldn't be that big of a problem without them. Therefore, one should analyze the traffic going in and out of each zone, and restrict based on the observed normal traffic.
+Setting up firewall rules without first having a centralized logging infrastructure (which is a problem itself) is bound to result in some infuriating debugging moments. I personally would prefer to have centralized logging setup so that I can monitor the firewall drops without needing to venture into each specific firewall to see where the problem may be. However, given that this network is using only two redundant firewall devices, it shouldn't be that big of a problem without them. Therefore, one should analyze the traffic going in and out of each zone, and restrict based on the observed normal traffic.
 
 # Problem 3
 Both VYOS firewalls accept SSH connections from any interface.
