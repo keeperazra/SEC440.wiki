@@ -11,6 +11,8 @@ Solution: `wsrep_node_address` must be defined. (I love that the documentation d
 
 With that last stumbling block out of the way, the major db configuration is finally out of the way. Including the virtual IP address through keepalived again. All that's left to do is create a new mysql user, and complete the WackoWiki install.
 
+Fun discovery, turns out apache proxies require a trailing slash ("/") after the balancer, otherwise it will fail to load certain pages.
+
 ## Conclusion
 
 # Test plan
