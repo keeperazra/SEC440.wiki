@@ -14,3 +14,10 @@ With that last stumbling block out of the way, the major db configuration is fin
 ## Conclusion
 
 # Test plan
+* Through xubuntu-wan, access web. Web application should display. Different logos will reflect the different servers. Refresh to display.
+    * Stop httpd on one of the servers, refresh to demonstrate web is still redundant.
+* Create a page.
+    * In each database server run `SELECT title, modified FROM wacko_page;`
+* File recovery.
+    * Ideally would use a virtual file system such as Gluster or LizardFS.
+    * Could also just jury-rig something with rsync, but this could cause collisions.
