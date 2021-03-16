@@ -7,6 +7,8 @@ The next step is database configuration. Since WackoWiki doesn't support a datab
 
 Attempting to work with Galera has only brought me to `Command did not run: wsrep_sst_rsync ... failed: -255 (Unknown error 255)`. I have not figured out the cause to this, and currently mariadb-server has effectively locked up all three db servers. I'm extremely frustrated.
 
+Solution: `wsrep_node_address` must be defined. (I love that the documentation doesn't even acknowledge this). If it is missing, you will see errors like: `rsync: failed to connect to 127.0.0.1`. This is because the default for this value (which tells the donor how to connect to the joiner) is a value grabbed from the first interface it sees. In this case, it is grabbing the loopback localhost address!
+
 ## Conclusion
 
 # Test plan
