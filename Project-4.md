@@ -9,6 +9,8 @@ Attempting to work with Galera has only brought me to `Command did not run: wsre
 
 Solution: `wsrep_node_address` must be defined. (I love that the documentation doesn't even acknowledge this). If it is missing, you will see errors like: `rsync: failed to connect to 127.0.0.1`. This is because the default for this value (which tells the donor how to connect to the joiner) is a value grabbed from the first interface it sees. In this case, it is grabbing the loopback localhost address!
 
+With that last stumbling block out of the way, the major db configuration is finally out of the way. Including the virtual IP address through keepalived again. All that's left to do is create a new mysql user, and complete the WackoWiki install.
+
 ## Conclusion
 
 # Test plan
