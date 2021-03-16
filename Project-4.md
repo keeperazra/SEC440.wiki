@@ -20,6 +20,7 @@ Other important details:
 * WackoWiki was installed from https://github.com/WackoWiki/wackowiki/tree/6.0.18
 * A snapshot of all config files can be found [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/config)
 * For how they got that way, see [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible)
+    * All configuration, outside of testing, was done through Ansible.
 
 # Test plan
 * Through xubuntu-wan, access web. Web application should display. Different logos will reflect the different servers. Refresh to display.
