@@ -14,6 +14,12 @@ With that last stumbling block out of the way, the major db configuration is fin
 Fun discovery, turns out apache proxies require a trailing slash ("/") after the balancer, otherwise it will fail to load certain pages.
 
 ## Conclusion
+This overall wasn't a horribly complicate project to complete, except for a bit of fiddling with Galera. I'm still not happy that a config option that is actually important to the functioning of the service isn't mentioned at all in the install manual. Ah well, whatever. Other than that, if I had more time to spend on this, I would probably try and figure out a way to better adjust the apache proxy settings so that there isn't an issue with needing to redo actions multiple times before they take (when both web servers are online). I'm still not 100% sure as to the cause, but I believe the symptoms could be mitigated quite easily by changing the lbmethod (load balance method) to something different.
+
+Other important details:
+* WackoWiki was installed from https://github.com/WackoWiki/wackowiki/tree/6.0.18
+* A snapshot of all config files can be found [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/config)
+* For how they got that way, see [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible)
 
 # Test plan
 * Through xubuntu-wan, access web. Web application should display. Different logos will reflect the different servers. Refresh to display.
