@@ -1,0 +1,12 @@
+# Reflections
+Late start again. Decided to put the new u(1,2,3) boxes inside the LAN at .11, .12, and .13 respectively. I'm thinking of using a virtual IP of .10, if it turns out that I need one. I think there is another way to handle it, but it's good to have a backup. Next, the general process of setting these up is normal, but a bit tedious. Thankfully, I've got this down at this point. Once they are up, and the proper settings have been modified, I can copy over my SSH key from xubuntu-lan and get to work with ansible.
+
+I decided to stick with a wiki install, although, I decided to go with WackoWiki instead of MediaWiki. I was considering something like osTicket, but I decided it looked a little too complicated to setup in the time I have available. The immediate step for this is to do some work with ansible and get started on the install. Fun fact, apparently `ansible.builtin.command` is not equivalent to `command`. Another fun fact: install php.
+
+The next step is database configuration. Since WackoWiki doesn't support a database cluster on the backend, it looks like I'll be using that virtual IP, and maintaining it using keepalived. I don't exactly like how this option doesn't provide me with the ability to perform load balancing, but it will have to do. I've decided to go with MariaDB Galera as the cluster, given how this option provides me with the best case scenario for being able to arbitrarily have DB hosts going offline and online. I won't have to worry about promoting the master each time it changes.
+
+Attempting to work with Galera has only brought me to `Command did not run: wsrep_sst_rsync ... failed: -255 (Unknown error 255)`. I have not figured out the cause to this, and currently mariadb-server has effectively locked up all three db servers. I'm extremely frustrated.
+
+## Conclusion
+
+# Test plan
