@@ -6,6 +6,7 @@ This page lists global config as it is currently. For status as of a specific po
 * [[Project 2]]
 * [Project 3](https://github.com/keeperazra/MaybeMalicious) (private)
 * [[Project 4]]
+* [[NoWire]]
 
 # Network Map
 ![Network Map](https://raw.githubusercontent.com/keeperazra/SEC440/master/images/Network%20Map.png)  
