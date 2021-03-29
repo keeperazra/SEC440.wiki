@@ -20,4 +20,14 @@ Cutting down on the VMs in the environment, most are not needed at the moment, a
 * mgmt - I've never powered this on, so I'm not sure what to do about it. It can stay for now
 
 ## Records
-TBD, we'll see what happens as this goes.
+I've decided to rework my repository a bit. Change how ansible is laid out a little so that it isn't so messy. I'm thinking of a tree like:
+```
+Ansible
+|-- inventory.txt
+|-- [Group]
+    |-- inventory.txt
+    |-- playbook.yml
+    |-- templates
+        |-- template.j2
+```
+This also makes a fair bit of sense, since many of these VMs are going away.
