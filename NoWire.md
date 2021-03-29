@@ -12,6 +12,13 @@ Regarding client installs, there is a bit of funky business at play in places. T
 ## Conclusion
 Overall this wasn't a terribly difficult project to put together. I have several suggestions for Duane's NoWire project, which I will raise in his repository. I quite look forward to using this in the future, and seeing where this all goes.
 
+### Suggestion list
+1. ~~Custom install doesn't allow user to input options~~ ([fixed](https://github.com/thedunston/nowire/issues/7)).
+2. WindowsNowireVPN.ps1 does not support self-signed certificates.
+3. [nowire-setup.bash](https://github.com/thedunston/nowire/blob/f45eb03deb08d18f611a0e9a245a0be830ce0073/nowire-setup.bash#L63) implies that the default number of VPN peer IPs (0) is treated as infinite. This is not the case.
+4. WindowsNowireVPN.ps1 menu has weird implementation. Some items will send to `alldone` (which cycles back to the menu), while others do not. Restarting the VPN sticks you back into the menu after turning the VPN off, but won't start the VPN until you exit this menu. Upon exiting that menu, the VPN will start and put you back in the menu. Not understanding what's going on here can get you nested in many menus.
+    * This roughly pans out like `Menu > Restart VPN > Stops VPN > Menu > Exits > Starts VPN > Menu > Exit`
+
 # Test plan
 Demonstrate VPN connection on xubuntu-lan. SSH into 10.8.0.1 (the Jump box), as well as 172.31.89.48 (curl it too!). Then start the proxy on Windows, and demonstrate the webpage in a browser. Ping 10.0.8.1 and 10.0.8.4 (xubuntu-lan).
 
