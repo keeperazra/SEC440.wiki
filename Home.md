@@ -7,6 +7,7 @@ This page lists global config as it is currently. For status as of a specific po
 * [Project 3](https://github.com/keeperazra/MaybeMalicious) (private)
 * [[Project 4]]
 * [[NoWire]]
+* [[Spring Cleaning]]
 
 # Network Map
 ![Network Map](https://raw.githubusercontent.com/keeperazra/SEC440/master/images/Network%20Map.png)  
