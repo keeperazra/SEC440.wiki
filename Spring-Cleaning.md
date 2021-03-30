@@ -31,3 +31,5 @@ Ansible
         |-- template.j2
 ```
 This also makes a fair bit of sense, since many of these VMs are going away.
+
+Vyos is, again, one of those things that just doesn't like automation. But then again, setting interface addresses though an automated process that connects over the network was always bound to cause problems.
