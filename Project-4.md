@@ -19,8 +19,11 @@ This overall wasn't a horribly complicate project to complete, except for a bit 
 Other important details:
 * WackoWiki was installed from https://github.com/WackoWiki/wackowiki/tree/6.0.18
 * A snapshot of all config files can be found [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/config)
-* For how they got that way, see [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible)
-    * All configuration, outside of testing, was done through Ansible.
+* For how they got that way, see [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible). All configuration, outside of testing and the generation of config.php, was done through Ansible.
+    1. Ran [db_updater.yaml](https://github.com/keeperazra/SEC440/blob/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible/db_updater.yaml) against [db](https://github.com/keeperazra/SEC440/blob/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible/db) to generate a redundant MariaDB instance.
+    2. Create user `web` in MySQL, and create the `wacko` database.
+    3. Generate and templatize [config.php](https://github.com/keeperazra/SEC440/blob/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible/templates/web/config.php.j2).
+    4. Run [web_updater.yaml](https://github.com/keeperazra/SEC440/blob/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible/web_updater.yaml) against [web](https://github.com/keeperazra/SEC440/blob/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible/web).
 
 # Test plan
 * Through xubuntu-wan, access web. Web application should display. Different logos will reflect the different servers. Refresh to display.
