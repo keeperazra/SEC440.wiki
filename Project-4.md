@@ -18,7 +18,7 @@ This overall wasn't a horribly complicate project to complete, except for a bit 
 
 Other important details:
 * WackoWiki was installed from https://github.com/WackoWiki/wackowiki/tree/6.0.18
-* A snapshot of all config files can be found [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/config)
+* A snapshot of all config files can be found [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/config). See specifically db[1,2,3] and web0[1,2]. Both ha proxies also needed a minor update due to an issue in the `ProxyPass` directive.
 * For how they got that way, see [here](https://github.com/keeperazra/SEC440/tree/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible). All configuration, outside of testing and the generation of config.php, was done through Ansible.
     1. Ran [db_updater.yaml](https://github.com/keeperazra/SEC440/blob/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible/db_updater.yaml) against [db](https://github.com/keeperazra/SEC440/blob/35f10e5ab9438f39553e9630120ef00a8fdbc1de/ansible/db) to generate a redundant MariaDB instance.
     2. Create user `web` in MySQL, and create the `wacko` database.
