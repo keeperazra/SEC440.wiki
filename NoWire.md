@@ -12,10 +12,22 @@ Regarding client installs, there is a bit of funky business at play in places. T
 ## Conclusion
 Overall this wasn't a terribly difficult project to put together. I have several suggestions for Duane's NoWire project, which I will raise in his repository. I quite look forward to using this in the future, and seeing where this all goes.
 
+### Steps
+This is a rough copy of my installation steps. Scripts are linked to at a permanent version of what they were when ran.
+1. `apt install apache2 php php-ssh2 php-sqlite3 sqlite3 php-mbstring php-imagick jq bc qrencode`
+2. Configure SSL on apache2. Create SSL certificate, a2enmod ssl, etc.
+3. Create an SSH user that can login with an ssh password.
+4. Run [wireguard_server.sh](https://github.com/thedunston/nowire/blob/e28e786880e468e4fa860799181e8955050ad498/wireguard-server.sh).
+5. Run bash [nowire-setup.bash](https://github.com/thedunston/nowire/blob/e28e786880e468e4fa860799181e8955050ad498/nowire-setup.bash).
+6. Modified [config.php](https://github.com/keeperazra/SEC440/blob/fb3cd33862746adff498837136b2f25eb957d9f6/config/jump1/config.php) (local, no longer needed).
+7. Use `visudo` to add `www-data jump01 = NOPASSWD: /bin/bash /var/peers/wireguard-nowire/tmp/wg-add.bash`
+8. `wg-quick up wg0`
+9. Run client setup scripts after modification.
+
 ### Suggestion list
 1. ~~Custom install doesn't allow user to input options~~ ([fixed](https://github.com/thedunston/nowire/issues/7)).
 2. WindowsNowireVPN.ps1 does not support self-signed certificates.
-3. [nowire-setup.bash](https://github.com/thedunston/nowire/blob/f45eb03deb08d18f611a0e9a245a0be830ce0073/nowire-setup.bash#L63) implies that the default number of VPN peer IPs (0) is treated as infinite. This is not the case.
+3. ~~[nowire-setup.bash](https://github.com/thedunston/nowire/blob/f45eb03deb08d18f611a0e9a245a0be830ce0073/nowire-setup.bash#L63) implies that the default number of VPN peer IPs (0) is treated as infinite. This is not the case.~~
 4. WindowsNowireVPN.ps1 menu has weird implementation. Some items will send to `alldone` (which cycles back to the menu), while others do not. Restarting the VPN sticks you back into the menu after turning the VPN off, but won't start the VPN until you exit this menu. Upon exiting that menu, the VPN will start and put you back in the menu. Not understanding what's going on here can get you nested in many menus.
     * This roughly pans out like `Menu > Restart VPN > Stops VPN > Menu > Exits > Starts VPN > Menu > Exit`
 
