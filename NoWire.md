@@ -22,7 +22,7 @@ This is a rough copy of my installation steps. Scripts are linked to at a perman
 6. Modified [config.php](https://github.com/keeperazra/SEC440/blob/fb3cd33862746adff498837136b2f25eb957d9f6/config/jump1/config.php) (local, no longer needed).
 7. Use `visudo` to add `www-data jump01 = NOPASSWD: /bin/bash /var/peers/wireguard-nowire/tmp/wg-add.bash`
 8. `wg-quick up wg0`
-9. Run client setup scripts after modification.
+9. Run client setup scripts after modification. ([linux](https://github.com/keeperazra/SEC440/blob/fb3cd33862746adff498837136b2f25eb957d9f6/config/xubuntu-lan/client-nowire.bash)) ([windows](https://github.com/keeperazra/SEC440/blob/fb3cd33862746adff498837136b2f25eb957d9f6/config/win10-nowire/WindowsNowireVPN.ps1))
 
 ### Suggestion list
 1. ~~Custom install doesn't allow user to input options~~ ([fixed](https://github.com/thedunston/nowire/issues/7)).
