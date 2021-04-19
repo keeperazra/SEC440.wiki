@@ -8,6 +8,8 @@ This page lists global config as it is currently. For status as of a specific po
 * [[Project 4]]
 * [[NoWire]]
 * [[Spring Cleaning]]
+* [[Kerberos]]
+* [[OAuth2]]
 
 # Network Map
 ![Network Map](https://raw.githubusercontent.com/keeperazra/SEC440/master/images/Network%20Map.png)  
